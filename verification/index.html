@@ -1,0 +1,104 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>tusome E- Bursary — Email Verification</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#f3fbf6', 100: '#e6f7ee', 300: '#8fd6a8', 500: '#2f9e44', 700: '#1f6b2f' },
+            neutral: { 50: '#ffffff', 100: '#f7f7f7', 300: '#d1d5db', 700: '#374151' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .floating-spinner {
+      position: fixed; right: 20px; bottom: 20px; z-index: 60;
+      display: none; align-items: center; justify-content: center;
+      width: 64px; height: 64px; border-radius: 9999px;
+      background: linear-gradient(135deg, rgba(47,158,68,0.95), rgba(31,107,47,0.95));
+      box-shadow: 0 12px 30px rgba(47,158,68,0.18);
+    }
+    .floating-spinner .ring {
+      width: 32px; height: 32px;
+      border: 4px solid rgba(255,255,255,0.95);
+      border-top-color: transparent;
+      border-radius: 9999px;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .toast { transition: transform .22s ease, opacity .22s ease; transform: translateY(8px); opacity: 0; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body class="bg-neutral-100 font-sans antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="text-2xl font-bold text-brand-500">tusome E- Bursary</div>
+          <nav class="hidden md:flex gap-6 text-neutral-700">
+            <a class="hover:text-brand-700" href="landing.html#how">How it works</a>
+            <a class="hover:text-brand-700" href="landing.html#announcements">Announcements</a>
+            <a class="hover:text-brand-700" href="landing.html#contact">Contact</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="login.html" class="px-4 py-2 text-sm text-brand-500 hover:underline">Login</a>
+          <a href="register.html" class="px-4 py-2 bg-brand-500 text-white rounded shadow-sm">Register</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1 flex items-center justify-center py-12 px-4">
+      <div class="w-full max-w-lg bg-white rounded-xl shadow-lg overflow-hidden p-8 text-center">
+        <div class="mb-6">
+          <h3 class="text-2xl font-semibold text-neutral-800">Email Verification</h3>
+          <p class="text-sm text-neutral-600 mt-2">We are verifying your email address. Please wait a moment.</p>
+        </div>
+
+        <!-- Status message -->
+        <div id="verification-status" class="text-brand-500 font-medium">Processing...</div>
+
+        <!-- Redirect button (hidden until verification succeeds) -->
+        <a href="login.html" id="loginBtn" class="mt-6 px-6 py-3 bg-brand-500 text-white rounded-md shadow hover:bg-brand-700 hidden">
+          Go to Login
+        </a>
+      </div>
+    </main>
+
+    <footer class="py-6 text-center text-sm text-neutral-600">
+      © <span id="year"></span> tusome E- Bursary
+    </footer>
+  </div>
+
+  <!-- Floating spinner -->
+  <div id="floating-spinner" class="floating-spinner" role="status" aria-hidden="true">
+    <div class="ring" aria-hidden="true"></div>
+  </div>
+
+  <!-- Toast root -->
+  <div id="toast-root" class="fixed right-6 bottom-6 z-50"></div>
+
+  <!-- Verification JS (to be added later) -->
+  <script type="module" src="./verification.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
